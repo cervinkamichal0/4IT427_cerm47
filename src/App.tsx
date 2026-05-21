@@ -1,5 +1,6 @@
 import FilmCard from './Components/FilmCard'
-import useWatchList, { type Film } from './hooks/useWatchList'
+import type { Film } from '@/types/film.types'
+import useWatchList from './hooks/useWatchList'
 
 function App() {
   const initialFilms: Film[] = [

@@ -1,13 +1,5 @@
+import type { Film } from '@/types/film.types'
 import { useEffect, useState } from 'react'
-
-export type Film = {
-	id: string
-	title: string
-	year: number
-	genre: string
-	rating: number
-	watched: boolean
-}
 
 type UseWatchListResult = {
 	films: Film[]
