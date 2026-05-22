@@ -5,7 +5,7 @@ import type { Film } from '@/types/film.types'
 
 type WatchlistContextValue = {
   films: Film[]
-  addFilm: (film: Film) => void
+  addFilm: (film: Omit<Film, 'id'>) => void
   removeFilm: (id: string) => void
   toggleWatched: (id: string) => void
   markAllAsWatched: () => void
@@ -32,8 +32,18 @@ export const WatchlistProvider = ({
 }: WatchlistProviderProps) => {
   const [films, setFilms] = useState<Film[]>(initialFilms)
 
-  const addFilm = (film: Film) => {
-    setFilms((prevFilms) => [...prevFilms, film])
+  useEffect(() => {
+    if (films.length === 0 && initialFilms.length > 0) {
+      setFilms(initialFilms)
+    }
+  }, [films.length, initialFilms])
+
+  const addFilm = (film: Omit<Film, 'id'>) => {
+    const newFilm: Film = {
+      ...film,
+      id: Date.now().toString()
+    }
+    setFilms((prevFilms) => [...prevFilms, newFilm])
   }
 
   const removeFilm = (id: string) => {

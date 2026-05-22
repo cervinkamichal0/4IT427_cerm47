@@ -28,9 +28,7 @@ export function AddFilmForm() {
   });
 
   function onValid(data: AddFilmForm) {
-    console.log('Valid data:', data);
     addFilm({
-      id: crypto.randomUUID(),
       watched: false,
       ...data,
     });

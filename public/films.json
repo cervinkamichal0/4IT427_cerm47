@@ -1,0 +1,42 @@
+[
+  {
+    "id": "f1",
+    "title": "The Shawshank Redemption",
+    "year": 1994,
+    "genre": "Drama",
+    "rating": 9.3,
+    "watched": false
+  },
+  {
+    "id": "f2",
+    "title": "The Godfather",
+    "year": 1972,
+    "genre": "Crime",
+    "rating": 9.2,
+    "watched": true
+  },
+  {
+    "id": "f3",
+    "title": "The Dark Knight",
+    "year": 2008,
+    "genre": "Action",
+    "rating": 9.0,
+    "watched": false
+  },
+  {
+    "id": "f4",
+    "title": "Pulp Fiction",
+    "year": 1994,
+    "genre": "Crime",
+    "rating": 8.9,
+    "watched": true
+  },
+  {
+    "id": "f5",
+    "title": "Spirited Away",
+    "year": 2001,
+    "genre": "Animation",
+    "rating": 8.6,
+    "watched": false
+  }
+]
