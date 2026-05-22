@@ -4,6 +4,7 @@ import App from './App.tsx'
 import './index.css'
 import { WatchlistProvider } from './context/WatchlistContext.tsx'
 import type { Film } from './types/film.types.ts'
+import { BrowserRouter } from 'react-router-dom'
 
 const initialFilms: Film[] = [
   {
@@ -34,8 +35,10 @@ const initialFilms: Film[] = [
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <WatchlistProvider initialFilms={initialFilms}>
-      <App />
-    </WatchlistProvider>
+    <BrowserRouter>
+      <WatchlistProvider initialFilms={initialFilms}>
+        <App />
+      </WatchlistProvider>
+    </BrowserRouter>
   </StrictMode>
 )
