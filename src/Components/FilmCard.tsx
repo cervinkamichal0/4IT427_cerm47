@@ -1,3 +1,4 @@
+
 export interface FilmCardProps {
   id: string;
   title: string;
@@ -6,6 +7,7 @@ export interface FilmCardProps {
   rating: number;
   watched: boolean;
   onToggleWatched: (id: string) => void;
+  removeFilm: (id: string) => void;
 }
 
 function FilmCard({
@@ -15,7 +17,8 @@ function FilmCard({
   genre,
   rating,
   watched,
-  onToggleWatched
+  onToggleWatched,
+  removeFilm
 }: FilmCardProps) {
   return (
     <div className="border">
@@ -24,6 +27,7 @@ function FilmCard({
       <p>{genre}</p>
       <p>{rating}</p>
       <button onClick={() => onToggleWatched(id)}>Změnit stav zhlédnutí</button>
+      <button onClick={() => removeFilm(id)}>Odebrat</button>
       <p>{watched ? "✓ Zhlédnuto" : ""}</p>
     </div>
   );
